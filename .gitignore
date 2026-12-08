@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+android/.gradle/
+android/build/
+android/app/build/
+ios/Pods/
+ios/build/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.provisionprofile

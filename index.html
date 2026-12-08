@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff3d8"><meta name="description" content="Little Brain Adventures — playful puzzles for curious explorers ages 5–8.">\n<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Little Brain Adventures</title>
+<style>
+:root{--ink:#28334a;--cream:#fff9ed;--coral:#ff806e;--yellow:#ffd66b;--mint:#9ee4c2;--blue:#a8d9ff;--lav:#c9b9ff;--shadow:0 8px 0 #26344a18,0 14px 30px #26344a12}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff4dc,#eaf8f1 55%,#eaf2ff);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:4px solid #516bd8;outline-offset:3px}
+.app{max-width:980px;margin:auto;padding:16px;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;font-size:clamp(18px,4vw,26px)}.fox{font-size:42px;filter:drop-shadow(0 4px 0 #e5a35d)}.pill{background:#fff;border:2px solid #fff;border-radius:99px;padding:9px 14px;font-weight:900;box-shadow:var(--shadow)}
+.panel{background:#ffffffdf;border:3px solid white;border-radius:28px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow)}
+.hero{text-align:center;background:linear-gradient(135deg,#fff 0%,#fff5d9 100%);overflow:hidden;position:relative}.hero h1{font-size:clamp(30px,7vw,54px);line-height:1.02;margin:8px 0}.hero p{font-size:18px;line-height:1.5;max-width:570px;margin:12px auto 20px}.mascot{font-size:clamp(75px,17vw,130px);line-height:1.2;display:block;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.btn{padding:14px 20px;border-radius:17px;font-weight:1000;background:var(--yellow);box-shadow:0 5px 0 #d7a83d;transition:transform .12s}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d7a83d}.btn.primary{background:var(--coral);color:white;box-shadow:0 5px 0 #d65c50}.btn.soft{background:#e9f4ff;box-shadow:0 5px 0 #b7d6ed}.btn.green{background:var(--mint);box-shadow:0 5px 0 #69bd95}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.section-title{font-size:clamp(22px,4vw,30px);margin:0 0 14px}.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.world{padding:18px;text-align:left;border-radius:23px;border:3px solid white;box-shadow:var(--shadow);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}.world:active{transform:scale(.98)}.world .emoji{font-size:42px}.world strong{font-size:20px}.world small{font-weight:800;opacity:.72}.locked{filter:saturate(.4);opacity:.72}.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.level{background:#fff;border:3px solid #e8edf3;border-radius:20px;padding:18px 8px;font-size:23px;font-weight:1000;box-shadow:0 4px 0 #dce3eb}.level.done{background:#fff4cb;border-color:#ffe08a}.level:disabled{opacity:.4;cursor:not-allowed}.game-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.progress{height:12px;background:#e9edf2;border-radius:99px;overflow:hidden;margin:8px 0 18px}.progress span{display:block;height:100%;background:#78d6a8;border-radius:99px}.prompt{text-align:center;font-size:clamp(21px,4vw,29px);font-weight:1000;margin:14px 0 22px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto}.choice{min-height:90px;border:3px solid #e6edf4;background:white;border-radius:22px;font-size:clamp(30px,7vw,45px);font-weight:900;box-shadow:0 5px 0 #dce3eb}.choice.correct{background:#d9f8e8;border-color:#79d5a7}.choice.wrong{background:#ffe2dd;border-color:#ff9b8e}.feedback{min-height:34px;text-align:center;font-weight:1000;font-size:18px;margin:14px 0}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px;margin:auto}.memory-card{aspect-ratio:1;background:#c9b9ff;border:3px solid white;border-radius:17px;font-size:clamp(25px,7vw,42px);box-shadow:0 5px 0 #9f8bdc}.memory-card.revealed{background:white}.shape-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:540px;margin:auto}.shape-slot{background:#f2f6fb;border:3px dashed #b8c6d5;border-radius:18px;min-height:105px;display:grid;place-items:center;font-size:38px}.shape-slot.filled{border-style:solid;background:#e1f8ed}.shape-pieces{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto}.piece{font-size:35px;background:#fff;border:3px solid #e8edf3;border-radius:16px;padding:10px 15px;box-shadow:0 4px 0 #dce3eb}.note{font-size:14px;opacity:.7;text-align:center;margin-top:16px}.hide{display:none!important}.badge-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.badge{background:#fff4cb;padding:12px;border-radius:16px;font-weight:900}.avatar-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.avatar{font-size:38px;background:#fff;border:3px solid transparent;border-radius:18px;padding:10px}.avatar.selected{border-color:#ffad54;background:#fff2d7}.toast{background:#fff;border-radius:15px;padding:12px 16px;font-weight:900;box-shadow:var(--shadow)}
+@media(max-width:520px){.app{padding:11px}.worlds{gap:10px}.world{padding:14px;min-height:138px}.panel{border-radius:23px}.level{padding:15px 4px}.top .pill{padding:8px 10px}.memory-grid{gap:7px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><span class="fox">🦊</span><span>Little Brain<br>Adventures</span></div><div style="display:flex;gap:8px"><span class="pill" id="starPill">⭐ 0</span><button class="pill" id="soundBtn" aria-label="Toggle sound">🔊</button></div></header>
+<section id="screen"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const worlds=[
+ {name:"Jungle Jumble",emoji:"🌴",color:"#d8f5df",desc:"Find patterns in the wild",type:"pattern"},
+ {name:"Shape Shore",emoji:"🏖️",color:"#ffebc9",desc:"Help shapes find their homes",type:"shape"},
+ {name:"Memory Meadow",emoji:"🌼",color:"#eee6ff",desc:"Remember what you see",type:"memory"},
+ {name:"Number Mountain",emoji:"⛰️",color:"#dff1ff",desc:"Solve clever number clues",type:"logic"}
+];
+const puzzles={
+ pattern:[
+  [{q:"What comes next?",seq:["🔴","🔵","🔴","🔵","❓"],opts:["🔴","🟢","⭐","🔵"],a:0},
+   {q:"Complete the pattern",seq:["🐸","🐸","🦋","🐸","🐸","❓"],opts:["🐸","🦋","🐝","🐢"],a:1},
+   {q:"Which shape is next?",seq:["⭐","🌙","⭐","🌙","❓"],opts:["🌙","☀️","⭐","❤️"],a:2}],
+  [{q:"What comes next?",seq:["🍎","🍌","🍇","🍎","🍌","❓"],opts:["🍎","🍇","🍌","🍊"],a:1},
+   {q:"Finish the pattern",seq:["🟩","🟨","🟨","🟩","🟨","🟨","❓"],opts:["🟨","🟩","🟥","🟦"],a:1},
+   {q:"What comes next?",seq:["1️⃣","2️⃣","1️⃣","2️⃣","❓"],opts:["3️⃣","2️⃣","1️⃣","4️⃣"],a:2}],
+  [{q:"Complete the sequence",seq:["🐱","🐶","🐱","🐶","❓"],opts:["🐶","🐱","🐰","🐻"],a:1},
+   {q:"What comes next?",seq:["🌞","🌧️","🌈","🌞","🌧️","❓"],opts:["🌞","🌧️","🌈","❄️"],a:2},
+   {q:"Find the missing pattern",seq:["🔺","🔺","🟦","🔺","🔺","❓"],opts:["🔺","🟦","🟡","🟣"],a:1}]
+ ],
+ shape:[
+  [{q:"Tap the circle to rescue it!",pieces:["🔺","🟡","🟦"],target:"🟡",opts:["🔺","🟡","🟦"],a:1},
+   {q:"Which one is a triangle?",pieces:["🟦","🔺","🟡"],target:"🔺",opts:["🟦","🔺","🟡"],a:1},
+   {q:"Find the square",pieces:["❤️","🟦","⭐"],target:"🟦",opts:["❤️","🟦","⭐"],a:1}],
+  [{q:"Find the shape with 3 sides",pieces:["🟡","🔺","🟦"],target:"🔺",opts:["🟡","🔺","🟦"],a:1},
+   {q:"Which shape has no corners?",pieces:["🟦","🟡","🔺"],target:"🟡",opts:["🟦","🟡","🔺"],a:1},
+   {q:"Tap the rectangle",pieces:["🟣","🟥","🟩"],target:"🟥",opts:["🟣","🟥","🟩"],a:1}],
+  [{q:"Which shape has 4 equal sides?",pieces:["🔺","🟦","🟡"],target:"🟦",opts:["🔺","🟦","🟡"],a:1},
+   {q:"Find the star",pieces:["🌙","⭐","☀️"],target:"⭐",opts:["🌙","⭐","☀️"],a:1},
+   {q:"Which one is not a shape?",pieces:["🔵","🍓","🔶"],target:"🍓",opts:["🔵","🍓","🔶"],a:1}]
+ ],
+ logic:[
+  [{q:"Pip has 2 apples and finds 1 more. How many?",opts:["2","3","4","5"],a:1},
+   {q:"There are 5 birds. 2 fly away. How many stay?",opts:["2","3","4","5"],a:1},
+   {q:"Which number is bigger?",opts:["4","7","2","1"],a:1}],
+  [{q:"Pip has 3 shells and finds 3 more. Total?",opts:["5","6","7","8"],a:1},
+   {q:"Count by twos: 2, 4, 6, ...",opts:["7","8","9","10"],a:1},
+   {q:"A spider has 8 legs. Two spiders have…",opts:["10","12","16","18"],a:2}],
+  [{q:"You have 10 berries and eat 4. How many left?",opts:["4","5","6","7"],a:2},
+   {q:"What is half of 8?",opts:["2","3","4","5"],a:2},
+   {q:"I am greater than 6 and less than 8. Who am I?",opts:["5","6","7","8"],a:2}]
+ ]
+};
+let state=JSON.parse(localStorage.getItem("lba-save")||'{"stars":0,"completed":[],"avatar":"🧒","sound":true,"name":"Explorer"}');
+let current={world:0,level:0,round:0,correct:0,flipped:[],matched:[],busy:false};
+function save(){localStorage.setItem("lba-save",JSON.stringify(state));$("#starPill").textContent="⭐ "+state.stars}
+function completed(w,l){return state.completed.includes(w+"-"+l)}
+function unlocked(w,l){return l===0||completed(w,l-1)}
+function allWorldUnlocked(w){return w===0||state.completed.filter(x=>x.startsWith((w-1)+"-")).length>=2}
+function renderHome(){save();$("#screen").innerHTML=`
+<div class="panel hero"><span class="mascot">🦊</span><h1>Ready for an adventure?</h1><p>Hi ${state.name}! I'm Pip. Let's explore magical places, solve puzzles and collect stars together.</p><div class="actions"><button class="btn primary" id="startBtn">Let's explore! 🚀</button><button class="btn soft" id="progressBtn">🏆 My treasures</button></div></div>
+<div style="height:22px"></div><h2 class="section-title">🗺️ Choose your world</h2><div class="worlds">${worlds.map((w,i)=>`<button class="world ${allWorldUnlocked(i)?"":"locked"}" data-world="${i}" style="background:${w.color}"><span class="emoji">${w.emoji} ${allWorldUnlocked(i)?"":"🔒"}</span><span><strong>${w.name}</strong><br><small>${w.desc} · ${state.completed.filter(x=>x.startsWith(i+"-")).length}/3 stars</small></span></button>`).join("")}</div>
+<p class="note">Grown-ups: settings are tucked safely away behind the parent check.</p>`;
+$("#startBtn").onclick=()=>showWorld(0);$("#progressBtn").onclick=showProgress;document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{let i=+b.dataset.world;if(allWorldUnlocked(i))showWorld(i);else toast("Finish 2 levels in the previous world to unlock this one! 🌟")})}
+function showWorld(i){current.world=i;const w=worlds[i];$("#screen").innerHTML=`<div class="game-head"><button class="btn soft" id="back">← Map</button><span class="pill">${w.emoji} ${w.name}</span></div><div class="panel"><h2 class="section-title">Pick a level</h2><p>Complete a level to earn a star and unlock the next one.</p><div class="level-grid">${[0,1,2].map(l=>`<button class="level ${completed(i,l)?"done":""}" data-level="${l}" ${unlocked(i,l)?"":"disabled"}>${unlocked(i,l)?"⭐":"🔒"}<br><small>Level ${l+1}</small></button>`).join("")}</div></div>`;$("#back").onclick=renderHome;document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>startLevel(i,+b.dataset.level))}
+function startLevel(w,l){current={world:w,level:l,round:0,correct:0,flipped:[],matched:[],busy:false};if(worlds[w].type==="memory")renderMemory();else renderPuzzle()}
+function rounds(){let t=worlds[current.world].type;return puzzles[t][current.level]}
+function renderPuzzle(){let p=rounds()[current.round],type=worlds[current.world].type;let seq=p.seq?`<div style="font-size:clamp(30px,8vw,48px);letter-spacing:8px;text-align:center;background:#fff5d9;padding:20px;border-radius:20px">${p.seq.join(" ")}</div>`:"";let opts=p.opts.map((o,i)=>`<button class="choice" data-choice="${i}">${o}</button>`).join("");$("#screen").innerHTML=`<div class="game-head"><button class="btn soft" id="quit">✕ Exit</button><span class="pill">Level ${current.level+1} · Puzzle ${current.round+1}/3</span><span class="pill">⭐ ${state.stars}</span></div><div class="progress"><span style="width:${(current.round/3)*100}%"></span></div><div class="panel"><div class="prompt">${p.q}</div>${seq}${type==="shape"?`<div class="shape-pieces">${p.pieces.map(x=>`<span class="piece">${x}</span>`).join("")}</div>`:""}<div class="choices" style="${type==="shape"?"grid-template-columns:repeat(3,1fr)":""}">${opts}</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="btn soft" id="hint">💡 Hint</button></div></div>`;$("#quit").onclick=renderHome;$("#hint").onclick=()=>{$("#feedback").textContent=type==="pattern"?"Look at what repeats in the row!":type==="shape"?"Look carefully at the corners and sides.":"Try counting slowly with your fingers."};document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>answer(+b.dataset.choice))}
+function answer(i){if(current.busy)return;let p=rounds()[current.round];current.busy=true;let ok=i===p.a;let btn=document.querySelector(`[data-choice="${i}"]`);btn.classList.add(ok?"correct":"wrong");$("#feedback").textContent=ok?["Amazing! 🌟","You got it! 🎉","Super thinking! 🧠"][Math.floor(Math.random()*3)]:"Good try! Let's look again. 💛";if(!ok){setTimeout(()=>{btn.classList.remove("wrong");current.busy=false},750);return}current.correct++;setTimeout(()=>{current.round++;current.busy=false;if(current.round>=3)finishLevel();else renderPuzzle()},850)}
+function renderMemory(){let pairs=["🐸","🦋","🍎","⭐"];let deck=[...pairs,...pairs].sort((a,b)=>((a.charCodeAt(0)*13)%17)-((b.charCodeAt(0)*13)%17)); // deterministic shuffle
+deck=["🐸","🍎","🦋","⭐","⭐","🦋","🍎","🐸"];current.deck=deck;current.flipped=[];current.matched=[];$("#screen").innerHTML=`<div class="game-head"><button class="btn soft" id="quit">✕ Exit</button><span class="pill">Memory Meadow · Level ${current.level+1}</span><span class="pill">Pairs ${current.matched.length/2}/4</span></div><div class="panel"><div class="prompt">Find all 4 matching pairs!</div><div class="memory-grid">${deck.map((x,i)=>`<button class="memory-card" data-card="${i}" aria-label="Hidden card">❔</button>`).join("")}</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="btn soft" id="hint">💡 Peek at a pair</button></div></div>`;$("#quit").onclick=renderHome;$("#hint").onclick=()=>{$("#feedback").textContent="Remember the pictures as you turn them over!";};document.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>flip(+b.dataset.card))}
+function flip(i){if(current.busy||current.matched.includes(i)||current.flipped.includes(i))return;let b=document.querySelector(`[data-card="${i}"]`);b.textContent=current.deck[i];b.classList.add("revealed");current.flipped.push(i);if(current.flipped.length===2){current.busy=true;let [a,c]=current.flipped;if(current.deck[a]===current.deck[c]){current.matched.push(a,c);$("#feedback").textContent="A lovely match! ✨";current.flipped=[];current.busy=false;if(current.matched.length===8)setTimeout(finishLevel,700)}else{setTimeout(()=>{[a,c].forEach(n=>{let el=document.querySelector(`[data-card="${n}"]`);if(el){el.textContent="❔";el.classList.remove("revealed")}});current.flipped=[];current.busy=false},850)}}}
+function finishLevel(){let key=current.world+"-"+current.level;if(!completed(current.world,current.level)){state.completed.push(key);state.stars+=current.world===2?2:1;save()}$("#screen").innerHTML=`<div class="panel hero"><span class="mascot">🏆</span><h1>Brilliant work!</h1><p>You helped Pip finish ${worlds[current.world].name}. Your brain is growing stronger every day!</p><div class="badge-row"><span class="badge">⭐ Star earned</span><span class="badge">🧠 Puzzle pro</span></div><div style="height:20px"></div><div class="actions"><button class="btn primary" id="next">Next adventure →</button><button class="btn soft" id="map">World map</button></div></div>`;$("#next").onclick=()=>{if(current.level<2)showWorld(current.world);else if(current.world<3)showWorld(current.world+1);else renderHome()};$("#map").onclick=renderHome}
+function showProgress(){let n=state.completed.length;$("#screen").innerHTML=`<div class="game-head"><button class="btn soft" id="back">← Back</button><span class="pill">🏆 Treasure chest</span></div><div class="panel hero"><span class="mascot">🎖️</span><h1>Your adventures</h1><p>You have collected <b>${state.stars} stars</b> and completed <b>${n} of 12 levels</b>. Keep exploring!</p><div class="progress"><span style="width:${n/12*100}%"></span></div><div class="badge-row"><span class="badge">🌟 First steps ${n>=1?"✓":"🔒"}</span><span class="badge">🧩 Puzzle pal ${n>=4?"✓":"🔒"}</span><span class="badge">🏅 Super explorer ${n>=8?"✓":"🔒"}</span></div></div><div style="height:15px"></div><div class="actions"><button class="btn soft" id="parent">👨‍👩‍👧 Parent corner</button></div>`;$("#back").onclick=renderHome;$("#parent").onclick=parentGate}
+function parentGate(){let answer=prompt("Grown-up check: What is 12 + 7?");if(answer==="19")parentSettings();else toast("Not quite! Ask a grown-up to try.")}
+function parentSettings(){let nm=prompt("Explorer name (optional):",state.name);if(nm!==null&&nm.trim())state.name=nm.trim().slice(0,18);if(confirm("Reset all game progress? This cannot be undone.")){state.stars=0;state.completed=[]}save();renderHome()}
+function toast(msg){let old=$("#toast");if(old)old.remove();let d=document.createElement("div");d.id="toast";d.className="toast";d.textContent=msg;d.style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9;max-width:90%;text-align:center";document.body.append(d);setTimeout(()=>d.remove(),2400)}
+$("#soundBtn").onclick=()=>{state.sound=!state.sound;$("#soundBtn").textContent=state.sound?"🔊":"🔇";save()};$("#soundBtn").textContent=state.sound?"🔊":"🔇";renderHome();
+</script></body></html>

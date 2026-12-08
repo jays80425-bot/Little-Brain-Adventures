@@ -1,0 +1,8 @@
+{
+  "appId": "com.littlebrainadventures.app",
+  "appName": "Little Brain Adventures",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
