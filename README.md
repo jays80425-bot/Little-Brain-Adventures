@@ -1,24 +1,21 @@
 # Little Brain Adventures 🦊
 
-A colourful, mobile-first adventure puzzle game for children ages **5–8**.
+A cheerful, mobile-first adventure puzzle game for children ages **5–8**, designed to run in a browser and be packaged for Android and iOS with Capacitor.
 
-## What's included
+## Game contents
 
-- Four worlds: Jungle Jumble, Shape Shore, Memory Meadow and Number Mountain
-- Three levels per world
-- Pattern, shape, memory and number/logic puzzles
-- Hints, retries and positive feedback
-- Stars, level unlocks, badges and progress screen
-- Local progress saving with `localStorage`
-- Parent corner protected by a simple arithmetic check
-- Responsive layout for phones, tablets and desktop
-- PWA manifest and app icon
-- Capacitor configuration for Android and iOS
-- GitHub Actions workflows for web build, Android debug APK and iOS Simulator build
+- **Jungle Jumble** — visual pattern puzzles
+- **Shape Shore** — shape recognition challenges
+- **Memory Meadow** — matching-card game
+- **Number Mountain** — counting and simple logic puzzles
+- Three levels per world, stars, unlockable worlds, hints, retries and a progress screen
+- Child-friendly feedback, large touch targets and responsive layouts
+- Local progress saved on the device using `localStorage`
+- No login, ads, chat, external APIs or tracking SDKs
 
 ## Run locally
 
-Requirements: Node.js 20 or newer.
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
@@ -27,38 +24,28 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Build for the web
+## Production web build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production files are generated in `dist/`.
+The production site is generated in `dist/`.
 
-## Upload to GitHub
+## GitHub Actions
 
-1. Create a new empty repository on GitHub.
-2. Extract this ZIP file.
-3. Open a terminal in the extracted `little-brain-adventures` folder.
-4. Run:
+Workflows are stored in `.github/workflows/`:
 
-```bash
-git init
-git add .
-git commit -m "Initial Little Brain Adventures app"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
+- **Web build** runs on pushes and pull requests to `main`. It uploads the production `dist/` folder as an artifact.
+- **Android debug APK** runs manually from the Actions tab or when a `v*` tag is pushed. It uploads a debug APK artifact.
+- **iOS Simulator** runs manually from the Actions tab on a macOS runner. It uploads the simulator build.
 
-Replace the remote URL with your own GitHub repository URL.
+Open the repository's **Actions** tab to view workflow runs and download artifacts.
 
-## Android
+## Android with Capacitor
 
-The GitHub Actions workflow `.github/workflows/android-build.yml` builds a **debug APK** when manually triggered or when a `v*` tag is pushed.
-
-To build locally:
+For a local Android project:
 
 ```bash
 npm install
@@ -68,11 +55,11 @@ npx cap sync android
 npx cap open android
 ```
 
-Build/run from Android Studio. A debug APK is not suitable for Play Store release. For publishing, configure a secure release signing key and a signed Android App Bundle (AAB); never commit signing keys or passwords to GitHub.
+Use Android Studio to run the app or create a release. The included GitHub workflow creates a **debug APK**, not a Play Store release. Publishing requires a securely configured release signing key and a signed Android App Bundle (AAB). Never commit signing keys or passwords.
 
-## iPhone / iOS
+## iPhone / iOS with Capacitor
 
-iOS builds require macOS and Xcode. The included workflow creates an iOS Simulator build, not an App Store-signed IPA.
+iOS builds require macOS and Xcode:
 
 ```bash
 npm install
@@ -82,11 +69,11 @@ npx cap sync ios
 npx cap open ios
 ```
 
-Use Xcode with an Apple Developer account to configure signing and prepare an App Store release.
+The included workflow builds for the iOS Simulator only. App Store distribution requires Xcode signing and an Apple Developer account.
 
-## Important notes
+## Data and child-safety notes
 
-- This starter stores progress on the current device/browser. Clearing browser/app data can erase progress.
-- No account, cloud sync, advertising SDK, chat, or external API is included.
-- The parent arithmetic gate is a basic convenience barrier, not a secure parental-control system.
-- Review the game with children and guardians before public release.
+- Progress is stored locally on the device. Clearing app/browser data can erase it.
+- There is no cloud sync or child account in this starter.
+- The parent arithmetic check is a basic convenience barrier, not a secure parental-control system.
+- Review the content and test the experience with parents/guardians before public release.
