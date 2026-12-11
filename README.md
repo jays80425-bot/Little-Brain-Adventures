@@ -9,7 +9,7 @@ A cheerful, mobile-first adventure puzzle game for children ages **5–8**, desi
 - **Memory Meadow** — matching-card game
 - **Number Mountain** — counting and simple logic puzzles
 - Three levels per world, stars, unlockable worlds, hints, retries and a progress screen
-- Child-friendly feedback, large touch targets and responsive layouts
+- Animated adventure trail, selectable explorer avatars, sound feedback and randomized memory cards\n- A parent dashboard with level summaries and downloadable progress backups\n- Offline app-shell caching through a service worker, plus responsive touch-friendly layouts
 - Local progress saved on the device using `localStorage`
 - No login, ads, chat, external APIs or tracking SDKs
 
@@ -55,7 +55,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Use Android Studio to run the app or create a release. The included GitHub workflow creates a **debug APK**, not a Play Store release. Publishing requires a securely configured release signing key and a signed Android App Bundle (AAB). Never commit signing keys or passwords.
+Use Android Studio to run the app or create a release. The included GitHub workflow always creates a **debug APK**. It can also create a signed release **AAB** when all four GitHub Actions repository secrets are configured: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Store the base64-encoded keystore and passwords in GitHub **Settings → Secrets and variables → Actions**. Never commit a keystore or signing passwords to the repository. The signing workflow is optional and will skip the release-signing steps if these secrets are absent.
 
 ## iPhone / iOS with Capacitor
 
@@ -69,11 +69,11 @@ npx cap sync ios
 npx cap open ios
 ```
 
-The included workflow builds for the iOS Simulator only. App Store distribution requires Xcode signing and an Apple Developer account.
+The included workflow builds for the iOS Simulator only. App Store distribution requires Xcode signing, an Apple Developer account, and provisioning credentials; those are not configured in this repository yet.
 
 ## Data and child-safety notes
 
 - Progress is stored locally on the device. Clearing app/browser data can erase it.
 - There is no cloud sync or child account in this starter.
-- The parent arithmetic check is a basic convenience barrier, not a secure parental-control system.
+- The parent arithmetic check is a basic convenience barrier, not a secure parental-control system.\n- The parent dashboard can export a JSON progress backup. The backup contains the explorer name, stars, and completed levels.\n- Offline caching stores the app shell on the device; it does not upload player data.
 - Review the content and test the experience with parents/guardians before public release.
