@@ -1,4 +1,4 @@
-name: Android debug APK
+name: Android APK and optional signed release
 on:
   workflow_dispatch:
   push:
@@ -27,3 +27,23 @@ jobs:
         with:
           name: little-brain-adventures-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Build release App Bundle when signing secrets are configured
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        working-directory: android
+        run: ./gradlew bundleRelease
+      - name: Sign release App Bundle
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        id: sign_app
+        uses: r0adkll/sign-android-release@v1
+        with:
+          releaseDirectory: android/app/build/outputs/bundle/release
+          signingKeyBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          alias: ${{ secrets.ANDROID_KEY_ALIAS }}
+          keyStorePassword: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Upload signed release AAB
+        if: ${{ steps.sign_app.outputs.signedReleaseFile != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: little-brain-adventures-signed-release
+          path: ${{ steps.sign_app.outputs.signedReleaseFile }}
