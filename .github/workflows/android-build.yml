@@ -28,7 +28,7 @@ jobs:
           name: little-brain-adventures-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: Build release App Bundle when signing secrets are configured
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        if: ${{ env.HAS_ANDROID_SIGNING != '' }}
         working-directory: android
         run: ./gradlew bundleRelease
       - name: Sign release App Bundle
